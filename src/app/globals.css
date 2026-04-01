@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── shadcn CSS variables — mapped to NATZAK teal/black palette ── */
+:root {
+  --background: 0 0% 0%;           /* #000 */
+  --foreground: 0 0% 100%;         /* #fff */
+  --card: 0 0% 5%;                 /* very dark grey */
+  --card-foreground: 0 0% 100%;    /* #fff */
+  --primary: 178 100% 41%;         /* #00D4CC teal */
+  --primary-foreground: 0 0% 0%;   /* #000 black */
+  --muted: 0 0% 9%;                /* zinc-900 */
+  --muted-foreground: 0 0% 55%;    /* zinc-500 */
+  --border: 0 0% 16%;              /* zinc-800 */
+  --input: 0 0% 16%;
+  --ring: 178 100% 41%;            /* teal */
+  --secondary: 0 0% 9%;
+  --secondary-foreground: 0 0% 100%;
+  --accent: 178 100% 41%;
+  --accent-foreground: 0 0% 0%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  color: #fff;
+  width: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: #00D4CC;
+  color: #000;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 0px 0px rgba(0,212,204, 0.4); }
+  50% { box-shadow: 0 0 15px 2px rgba(0,212,204, 0.8); }
+  100% { box-shadow: 0 0 0px 0px rgba(0,212,204, 0.4); }
+}
+
+.pill-accent {
+  border: 1px solid rgba(0,212,204,0.5);
+  color: #00D4CC;
+  border-radius: 9999px;
+  padding: 6px 16px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-transform: uppercase;
+  animation: pulse-glow 2.5s infinite;
+}
+
+.dot-live {
+  background: #00D4CC;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  box-shadow: 0 0 8px #00D4CC;
+  animation: pulse-glow 2s infinite;
+}
