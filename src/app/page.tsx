@@ -13,6 +13,7 @@ import { motion, AnimatePresence, useInView, useScroll, useTransform, useMotionV
 import { Logos3 } from "@/components/Logos3";
 import { SkillMarquee } from "@/components/SkillMarquee";
 import Testimonials from "@/components/Testimonials";
+import WorkSlider from "@/components/WorkSlider";
 
 // ─── Removed Spline global types and SplineHero in favor of Video Scroll ────────
 
@@ -156,48 +157,8 @@ export default function Page() {
       </div>
 
       <div className="relative z-20 bg-black">
-        {/* ── SELECTED WORK ── */}
-      <section id="work" className="py-32 md:py-40 px-6 md:px-20 border-t border-zinc-900 bg-black">
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.6 }} className="mb-16">
-          <div className="mb-6 flex">
-            <span className="pill-accent">Explore</span>
-          </div>
-          <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[0.9]">
-            Selected<br /><span className="text-[#00D4CC]">Work.</span>
-          </h2>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {[
-            { title: "Wave Video Experience", link: "/video-wave", img: "/previews/video-wave.jpg" },
-            { title: "Tooth Video Experience", link: "/video-tooth", img: "/previews/video-tooth.jpg" },
-            { title: "Flow Video Experience", link: "/video-flow", img: "/previews/video-flow.jpg" },
-            { title: "Main Portfolio", link: "https://zaheer-portfolio.vercel.app", img: "/previews/main.jpg", external: true }
-          ].map((item, i) => (
-            <motion.a 
-              key={item.title}
-              href={item.link}
-              target={item.external ? "_blank" : "_self"}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="group block border border-white/5 rounded-2xl bg-zinc-950 overflow-hidden cursor-pointer hover:-translate-y-1 hover:border-[#00D4CC]/50 hover:shadow-[0_10px_40px_-10px_rgba(0,212,204,0.2)] transition-all"
-            >
-              <div 
-                className="aspect-video bg-zinc-900 border-b border-white/5 relative flex items-center justify-center overflow-hidden bg-cover bg-center"
-                style={{ backgroundImage: `url(${item.img})` }}
-              >
-                 <div className="absolute inset-0 bg-black/60 group-hover:bg-black/10 transition-colors z-10" />
-              </div>
-              <div className="p-8">
-                <h3 className="text-xl md:text-2xl font-bold tracking-tight text-white/90 group-hover:text-white transition-colors">{item.title}</h3>
-                <p className="text-[#00D4CC]/70 group-hover:text-[#00D4CC] text-[10px] font-bold tracking-[0.2em] uppercase mt-3 transition-colors">View Case Study →</p>
-              </div>
-            </motion.a>
-          ))}
-        </div>
-      </section>
+        {/* ── SELECTED WORK (SLIDER) ── */}
+      <WorkSlider />
 
       {/* ── LOGOS ── */}
       <div className="relative z-10 w-full pt-20 pb-10 bg-black">
